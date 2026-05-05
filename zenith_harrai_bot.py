@@ -1,12 +1,32 @@
 import asyncio
 import logging
+import threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
 from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import CommandStart
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 # ===== CONFIG =====
 BOT_TOKEN = "7740146083:AAHn9sxdhep2M3hs5RUnBYq6nimUWLxSGro"
+PORT = 10000
 # ==================
+
+
+# Simple web server to keep Render happy
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header('Content-type', 'text/plain')
+        self.end_headers()
+        self.wfile.write(b'ZenithHarrai Bot is running!')
+
+    def log_message(self, format, *args):
+        pass
+
+
+def run_web_server():
+    server = HTTPServer(('0.0.0.0', PORT), HealthHandler)
+    server.serve_forever()
 
 # Logging setup
 logging.basicConfig(level=logging.INFO)
@@ -73,6 +93,11 @@ async def handle_order_id(message: types.Message):
 
 # Main function
 async def main():
+    # Start web server in background thread
+    web_thread = threading.Thread(target=run_web_server, daemon=True)
+    web_thread.start()
+    logger.info(f"Web server started on port {PORT}")
+
     logger.info("Bot is starting...")
     try:
         await dp.start_polling(bot)
