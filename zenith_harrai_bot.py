@@ -58,10 +58,14 @@ def get_inline_keyboard():
 # /start command handler
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message):
+    user_name = message.from_user.first_name or "Customer"
     welcome_text = (
-        "မင်္ဂလာပါ! ZenithHarrai Shop မှ ကြိုဆိုပါတယ်! 🎮✨\n\n"
-        "သင့်ရဲ့ Order ID ကို ဒီမှာ ပို့ပေးပါ။\n"
-        "ကျွန်ုပ်တို့ Admin အဖွဲ့မှ စစ်ဆေးပြီး အမြန်ဆုံး ဆောင်ရွက်ပေးပါမည်။ 💞"
+        f"မင်္ဂလာပါ {user_name}! 🎮✨\n\n"
+        f"ZenithHarrai Shop မှ ကြိုဆိုပါတယ်!\n\n"
+        f"Dia / UC အပြင် တခြားသော Game Items တွေကိုလည်း "
+        f"စျေးသက်သာပြီး စိတ်ချစွာ ဝယ်ယူနိုင်ပါတယ်။ 💎\n\n"
+        f"ငွေဖြည့်လိုပါက သင့်ရဲ့ Order ID ကို ဒီမှာ ပို့ပေးပါ {user_name}။\n"
+        f"Admin အဖွဲ့မှ အမြန်ဆုံး ဆောင်ရွက်ပေးပါမည်။ 💞"
     )
     await message.answer(welcome_text, reply_markup=get_inline_keyboard())
 
